@@ -16,10 +16,18 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://open-pharmacy-finder.vercel.app'), // ① 이미지 주소의 기준
   title: '지금약국 | 지금 문 연 약국 찾기',
-  description: '지금 문 연 약국을 찾아주는 서비스의 홈 레이아웃 학습 프로젝트',
+  description: '밤늦게, 주말에, 공휴일에 — 지금 문 연 약국을 바로 찾아보세요.',
+  openGraph: {                                                     // ② 메신저·SNS 미리보기용
+    title: '지금약국 | 지금 문 연 약국 찾기',
+    description: '밤늦게, 주말에, 공휴일에 — 지금 문 연 약국을 바로 찾아보세요.',
+    url: 'https://open-pharmacy-finder.vercel.app',
+    siteName: '지금약국',
+    locale: 'ko_KR',
+    type: 'website',
+  },
 };
-
 export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
