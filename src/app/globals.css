@@ -16,7 +16,9 @@
   --header-h: 72px;
   --container: 1120px;
   --radius: 20px;
-  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  /* --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; */
+--font: var(--font-pretendard), 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+
 }
 
 * {
