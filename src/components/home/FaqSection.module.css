@@ -1,0 +1,57 @@
+.section {
+  padding: 120px 0;
+}
+
+.inner {
+  max-width: 800px;
+}
+
+.list {
+  margin-top: 40px;
+  border-top: 2px solid var(--text);
+}
+
+.item {
+  border-bottom: 1px solid var(--line);
+}
+
+.q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 4px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none; /* 기본 ▶ 삼각형 제거 */
+}
+
+.q::-webkit-details-marker {
+  display: none; /* Safari용 삼각형 제거 */
+}
+
+.arrow {
+  font-size: 22px;
+  transition: transform 0.2s;
+}
+
+/* 열렸을 때([open] 속성) 화살표 뒤집기 */
+.item[open] .arrow {
+  transform: rotate(180deg);
+}
+
+.a {
+  padding: 0 4px 24px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 80px 0;
+  }
+  .q {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,215 @@
+.section {
+  padding: 100px 0;
+  background: var(--bg-gray);
+}
+
+/* ───── 슬라이더 3요소: viewport(창문) > track(기차) > slide(칸) ───── */
+.viewport {
+  overflow: hidden; /* 창문 밖으로 나간 슬라이드는 숨김 */
+  touch-action: pan-y; /* 세로 스크롤은 허용, 가로 스와이프는 우리가 처리 */
+}
+
+.track {
+  display: flex; /* 슬라이드를 가로 한 줄로 */
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); /* 부드럽게 미끄러짐 */
+}
+
+.slide {
+  flex: 0 0 100%; /* 한 칸 = 창문 너비 100% (줄어들지도 늘어나지도 않음) */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  padding: 20px 0 40px; /* 휴대폰 그림자가 잘리지 않을 여유 */
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* ───── 조작 버튼 ───── */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 24px;
+  line-height: 1;
+  box-shadow: 0 2px 8px hsl(var(--shadow-color) / 0.9);
+}
+
+.arrow:hover {
+  color: var(--primary);
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #cfd5d9;
+  overflow: hidden;
+  transition: width 0.3s;
+}
+
+/* 활성 점은 길쭉한 막대로 */
+.dotActive {
+  width: 40px;
+}
+
+.progress {
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  transform-origin: left;
+  animation: fill linear forwards;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ───── CSS 휴대폰 목업 ───── */
+.phone {
+  position: relative;
+  width: 280px;
+  aspect-ratio: 9 / 19;
+  padding: 48px 14px 14px;
+  border: 10px solid #111;
+  border-radius: 44px;
+  background: #fff;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+}
+
+.notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 24px;
+  border-radius: 999px;
+  background: #111;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.searchBar {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-gray);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+.row span {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.chip {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.row .open {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+.row .soon {
+  background: #fff1e6;
+  color: #d4600a;
+}
+.row .closed {
+  background: #eee;
+  color: #888;
+}
+
+.btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.btn {
+  padding: 10px 0;
+  border-radius: 12px;
+  background: var(--bg-gray);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btnPrimary {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* 움직임 줄이기 설정 사용자: 미끄러짐 없이 바로 전환 */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 64px 0;
+  }
+  .slide {
+    grid-template-columns: 1fr; /* 모바일: 글 위, 휴대폰 아래 */
+    gap: 32px;
+    text-align: center;
+  }
+  .phone {
+    width: 220px;
+  }
+}

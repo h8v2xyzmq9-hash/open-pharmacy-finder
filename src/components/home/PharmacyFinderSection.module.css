@@ -1,0 +1,107 @@
+.section {
+  padding: 120px 0;
+  background: var(--bg-gray);
+  scroll-margin-top: var(--header-h); /* #finder로 이동할 때 헤더에 가리지 않게 */
+}
+
+.head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: pulse 1.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 157, 99, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(31, 157, 99, 0);
+  }
+}
+
+/* ───── 앱 카드 ─────
+   기존 약국 앱은 자기 프로젝트의 globals.css 변수(--border, --surface 등)와
+   전역 클래스(.loading, .empty, .button-primary)를 썼습니다.
+   여기서 그 값들을 "이 카드 안에서만" 다시 정의해 홈 화면 다른 곳에 영향을 주지 않게 합니다. */
+.app {
+  --primary-soft: var(--primary-light);
+  --border: var(--line);
+  --surface: #ffffff;
+  --danger: #d93025;
+  --radius: 12px; /* 홈은 20px, 앱은 12px → 이 안에서만 12px */
+
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 28px 36px;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 12px 32px hsl(var(--shadow-color) / 0.9);
+}
+
+/* :global(...) = CSS Modules 안에서 "이름 바꾸지 말고 그대로" 쓰는 전역 클래스 */
+.app :global(.loading),
+.app :global(.empty) {
+  padding: 40px 0;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+.app :global(.button-primary) {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.app :global(.button-primary:disabled),
+.app button:disabled {
+  background: #b8c2bc;
+  cursor: not-allowed;
+}
+
+.app :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.source {
+  max-width: 760px;
+  margin: 20px auto 0;
+  font-size: 13px;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 80px 0;
+  }
+  .app {
+    padding: 20px 16px 24px;
+    border-radius: 20px;
+  }
+}

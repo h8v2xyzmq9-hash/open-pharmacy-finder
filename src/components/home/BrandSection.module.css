@@ -1,0 +1,27 @@
+.section {
+  padding: 120px 0 80px;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.appIcon {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 26px; /* 앱 아이콘 모양 */
+  background: linear-gradient(135deg, #34c17f, var(--primary-dark));
+  font-size: 48px;
+  box-shadow: 0 16px 32px rgba(31, 157, 99, 0.3);
+}
+
+.sub {
+  margin: 28px 0 8px;
+  font-size: 18px;
+  color: var(--text-sub);
+}

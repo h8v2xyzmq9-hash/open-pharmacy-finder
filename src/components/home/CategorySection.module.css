@@ -1,0 +1,53 @@
+.section {
+  padding: 40px 0 96px;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 16px 8px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 88px;
+  aspect-ratio: 1; /* 원형 유지 */
+  border-radius: 50%;
+  background: var(--bg-gray);
+  font-size: clamp(26px, 3vw, 36px);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.item:hover .icon {
+  transform: translateY(-4px);
+  background: var(--primary-light);
+}
+
+.label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .label {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="36" viewBox="0 0 132 36" role="img" aria-label="지금약국">
+  <g transform="rotate(-35 16 18)">
+    <rect x="3" y="10" width="26" height="16" rx="8" fill="#1f9d63"/>
+    <path d="M16 10h5a8 8 0 0 1 0 16h-5z" fill="#8edbb3"/>
+  </g>
+  <text x="36" y="25" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" font-size="20" font-weight="800" fill="#137a4b">지금약국</text>
+</svg>

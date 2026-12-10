@@ -1,0 +1,53 @@
+.footer {
+  padding: 64px 0 140px; /* 아래 여백 = 하단 고정 바에 가리지 않도록 */
+  background: var(--bg-gray);
+  font-size: 14px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+
+.colTitle {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+.columns li + li {
+  margin-top: 10px;
+}
+
+.link {
+  color: var(--text-sub);
+}
+
+.link:hover {
+  color: var(--text);
+}
+
+.info {
+  padding-top: 32px;
+  color: var(--text-sub);
+  line-height: 1.8;
+}
+
+.notice {
+  margin-top: 12px;
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+.copy {
+  margin-top: 12px;
+}
+
+@media (max-width: 767px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}

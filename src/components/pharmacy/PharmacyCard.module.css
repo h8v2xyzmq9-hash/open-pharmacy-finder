@@ -1,0 +1,108 @@
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* 상태(state) 이름이 그대로 클래스 이름이 됩니다: styles[status.state] */
+.open {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.closing-soon {
+  background: #fff4e5;
+  color: #b25e00;
+}
+
+.closed,
+.day-off {
+  background: #f1f1f1;
+  color: var(--text-sub);
+}
+
+.address {
+  margin-top: 4px;
+  color: var(--text-sub);
+  font-size: 14px;
+}
+
+.hours {
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.hoursLabel {
+  color: var(--text-sub);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.action {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.action:hover {
+  border-color: var(--primary);
+}
+
+.details {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.details summary {
+  color: var(--text-sub);
+  cursor: pointer;
+}
+
+.week {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.week div {
+  display: flex;
+  gap: 12px;
+}
+
+.week dt {
+  width: 48px;
+  color: var(--text-sub);
+}
+
+.current {
+  color: var(--primary-dark);
+  font-weight: 700;
+}

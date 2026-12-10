@@ -1,0 +1,96 @@
+/* 전역 스타일: 색상·글꼴·간격 같은 "디자인 토큰"을 :root 변수로 한곳에 모았습니다.
+   브랜드 색을 바꾸고 싶으면 --primary 계열만 바꾸면 사이트 전체가 바뀝니다. */
+:root {
+  --primary: #1f9d63;
+  --primary-dark: #137a4b;
+  --primary-light: #e8f7ef;
+  --accent: #ff7a1a; /* 강조 문구용 */
+  --text: #1a1d1f;
+  --text-sub: #5f6b73;
+  --line: #e7eaec;
+  --bg-gray: #f5f7f8;
+  --dark: #15191c;
+  --shadow-color: 240 5.9% 90%; /* HSL 숫자만 저장 → hsl(var(--shadow-color))로 사용 */
+  --menu-bg: #f8f9fb; /* 헤더 메가 메뉴 배경 (흰색보다 아주 살짝 회색) */
+
+  --header-h: 72px;
+  --container: 1120px;
+  --radius: 20px;
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: #fff;
+  line-height: 1.5;
+  word-break: keep-all; /* 한글 단어 중간에서 줄바꿈되지 않게 */
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit; /* iOS 파란 글씨 방지 */
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 모든 섹션이 같은 최대 너비를 쓰도록 하는 공통 클래스 */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* 섹션 공통 제목 */
+.section-title {
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.section-desc {
+  margin-top: 12px;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--text-sub);
+}
+
+/* 화면 읽기 프로그램에만 읽히는 텍스트 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
