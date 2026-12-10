@@ -1,93 +1,153 @@
-# 지금약국 – 홈 레이아웃 학습용 프로젝트
+# 💊 지금약국 (open-pharmacy-finder)
 
-닥터나우(doctornow.co.kr) 홈 화면의 **레이아웃 구조만** 참고해 만든 학습용 Next.js 프로젝트입니다.
-브랜드·글·이미지는 모두 직접 만든 "지금약국" 내용이며, 실제 서비스와 무관합니다.
-홈 중간에는 공공데이터 API로 **실제로 동작하는 "지금 문 연 약국 찾기"** 섹션이 들어 있습니다.
+> **밤늦게, 주말에, 공휴일에 — 지금 문 연 약국을 바로 찾아주는 서비스**
+> 공공데이터포털의 전국 약국 정보 API로 **한국 시간 기준 실시간 영업 상태**를 계산해 보여주는 Next.js 웹 앱입니다.
 
-## 실행
+<br>
+
+## 📌 프로젝트 소개
+
+| 항목 | 내용 |
+|---|---|
+| 기간 | 2026.12 (개인 프로젝트) |
+| 역할 | 기획 · 디자인 · 프론트엔드 개발 전체 (1인) |
+| 목적 | 공공 API 연동, 서버/클라이언트 컴포넌트 분리, 반응형 랜딩 페이지 레이아웃 학습 |
+| 데이터 | [공공데이터포털] 국립중앙의료원_전국 약국 정보 조회 서비스 |
+
+### 만든 이유
+아플 때 가장 먼저 필요한 정보는 **"지금 문을 연 약국이 어디인가"** 입니다.
+지도 앱에서는 약국의 영업시간을 하나씩 눌러 확인해야 해서, **지역만 고르면 지금 영업 중인 약국을 위로 모아 보여주는** 화면을 만들었습니다.
+
+<br>
+
+## 🛠 기술 스택
+
+| 구분 | 사용 기술 |
+|---|---|
+| Framework | Next.js 15 (App Router) |
+| Language | TypeScript |
+| UI | React 19 |
+| Styling | CSS Modules, CSS 변수(디자인 토큰) |
+| Data | 공공데이터포털 Open API, fast-xml-parser |
+| Deploy | Vercel |
+
+<br>
+
+## ✨ 주요 기능
+
+### 1. 실시간 문 연 약국 찾기
+- 시·도 선택, 시·군·구 / 약국 이름 검색
+- **한국 시간(Asia/Seoul) 기준**으로 영업 상태를 계산해 배지로 표시
+  - `영업 중` · `N분 후 마감` · `09:00 오픈` · `영업 종료` · `휴무`
+- **영업 중인 약국을 목록 위쪽으로 정렬**, "지금 영업 중인 약국만 보기" 필터
+- 요일 선택(월~일 + **공휴일**)으로 다른 날의 영업시간 확인
+- 약국 카드에서 **전화 걸기**, **카카오맵 길찾기**, 요일별 영업시간 펼쳐보기
+- 처음에는 5곳만 보여주고 **더 보기**로 5곳씩 추가
+
+### 2. 홈 랜딩 페이지
+| 섹션 | 구현 내용 |
+|---|---|
+| 헤더 | Sticky 헤더, **CSS `:has()`로 만든 메가 메뉴**, 모바일 햄버거 메뉴, 스크롤 시 음영 |
+| 메인 배너 | 첫 줄 문구가 2.5초마다 바뀌는 슬라이드 업 애니메이션 |
+| 기능 소개 | **가로 자동 슬라이드** (4초 자동 넘김, 호버 시 정지, 진행 바, 모바일 스와이프) |
+| 사용 단계 | STEP 1~3 카드 자동 강조 |
+| 사용 상황 | 무한으로 흐르는 카드(마퀴) 2줄 |
+| FAQ | `<details>`/`<summary>`로 만든 JS 없는 아코디언 |
+| 공통 | 스크롤하면 나타나는 효과(IntersectionObserver), 반응형(PC·태블릿·모바일) |
+
+<br>
+
+## 🔍 구현하며 고민한 점
+
+### ① API 키를 브라우저에 노출하지 않기
+브라우저에서 공공 API를 직접 호출하면 개발자 도구에서 키가 그대로 보입니다.
+**Next.js Route Handler(`/api/pharmacies`)를 중간 서버로 두고**, 키는 서버 환경변수에서만 읽도록 했습니다.
+
+```
+브라우저 → /api/pharmacies (내 서버, 키 보관) → 공공데이터포털
+```
+- CORS 문제도 함께 해결
+- XML 응답을 JSON으로 변환하고, 필요한 필드만 정리(normalize)해서 전달
+- `revalidate: 3600`으로 같은 요청은 1시간 캐시 → API 호출 횟수 절약
+
+### ② 서버 시간이 아닌 "한국 시간"으로 계산하기
+Vercel 서버와 사용자 기기의 시간대가 다를 수 있어서, `Intl.DateTimeFormat`의 `timeZone: 'Asia/Seoul'`로 **요일과 분을 직접 계산**했습니다.
+새벽 영업 약국처럼 **자정을 넘기는 영업시간(예: 2600 = 다음 날 02:00)** 도 처리했습니다.
+
+### ③ 검색할 때마다 요청이 쏟아지지 않게
+- **Debounce(400ms)**: 타이핑이 멈춘 뒤에만 검색
+- **AbortController**: 조건이 빠르게 바뀌면 이전 요청을 취소해, 늦게 도착한 옛날 결과가 화면을 덮어쓰지 않게 처리
+- 1분마다 현재 시각을 갱신해 화면을 켜 두어도 영업 상태가 최신으로 유지
+
+### ④ API 페이지네이션과 화면 표시 개수 분리
+API는 한 번에 20곳씩 받아 요청 횟수를 줄이고, 화면에는 5곳씩만 보여줍니다.
+받아둔 데이터를 모두 보여준 시점에만 다음 페이지를 요청합니다.
+
+### ⑤ 자동 슬라이드 타이머: `setInterval` 대신 `setTimeout`
+`setInterval`은 사용자가 버튼으로 넘긴 직후에도 원래 박자대로 넘어가 버립니다.
+`setTimeout` + `useEffect([current])`로 **슬라이드가 바뀔 때마다 타이머를 새로 시작**해, 어떻게 넘기든 다음 장까지 4초를 보장했습니다.
+
+### ⑥ 기존 앱을 다른 페이지에 안전하게 합치기
+먼저 만든 약국 검색 앱은 자체 전역 CSS 변수에 의존하고 있었습니다.
+원본 코드는 고치지 않고, **감싸는 요소 안에서만 CSS 변수를 다시 정의**(변수 상속 범위 활용)해 홈 화면의 다른 영역과 충돌하지 않게 통합했습니다.
+
+### ⑦ 서버 / 클라이언트 컴포넌트 분리
+섹션 제목·설명 같은 정적인 부분은 서버 컴포넌트로 두고, `useState`·`useEffect`가 필요한 부분(검색, 슬라이드, 헤더 메뉴)만 `'use client'`로 분리했습니다.
+
+<br>
+
+## 📁 폴더 구조
+
+```
+src/
+├─ app/
+│  ├─ layout.tsx               공통 틀 (Header · Footer · 하단 고정 바)
+│  ├─ page.tsx                 홈: 섹션 순서만 정의
+│  ├─ globals.css              디자인 토큰 (색상·간격·그림자 변수)
+│  └─ api/pharmacies/route.ts  API 키를 숨기는 중간 서버
+├─ components/
+│  ├─ layout/                  Header · Footer · BottomBar
+│  ├─ home/                    홈 섹션 12개
+│  ├─ pharmacy/                약국 검색 · 검색 폼 · 약국 카드
+│  └─ common/Reveal.tsx        스크롤 등장 효과
+├─ hooks/                      useDebounce · useNow · usePharmacies
+├─ lib/                        한국 시간 · 영업 상태 계산 · API 호출 · 데이터 정리
+├─ types/                      약국 데이터 타입
+└─ data/                       화면 문구 데이터 · 예시 약국 데이터
+```
+
+<br>
+
+## 🚀 실행 방법
 
 ```bash
+git clone https://github.com/h8v2xyzmq9-hash/open-pharmacy-finder.git
+cd open-pharmacy-finder
 npm install
-# (선택) .env.example을 복사해 .env.local을 만들고 API 키 입력
-#   DATA_GO_KR_API_KEY=발급받은키
-#   키가 없으면 예시(demo) 데이터로 화면이 나옵니다.
+```
+
+프로젝트 최상위에 `.env.local` 파일을 만들고 공공데이터포털에서 발급받은 키를 입력합니다.
+```
+DATA_GO_KR_API_KEY=발급받은_서비스키
+```
+> 키가 없으면 **예시 데이터(데모 모드)** 로 화면이 동작합니다.
+
+```bash
 npm run dev
 # http://localhost:3000
 ```
 
-> `.env.local`은 `.gitignore`에 포함되어 GitHub에 올라가지 않습니다. 키를 코드나 채팅에 붙여 넣지 마세요.
-> Vercel에 배포할 때는 Project Settings → Environment Variables에 같은 이름으로 등록합니다.
+<br>
 
-## 폴더 구조 (어디가 무엇을 담당하나)
+## 🔜 개선 예정
+- [ ] 현재 위치 기반 가까운 약국 정렬 (Geolocation)
+- [ ] 지도 화면에서 약국 위치 표시
+- [ ] 즐겨찾는 약국 저장
+- [ ] 상비약 가이드 · 의약품 정보 페이지 구현
 
-```
-layout-study/
-├─ .env.example                  ← API 키 이름 예시 (실제 키는 .env.local)
-├─ public/images/logo.svg        ← 로고 이미지 (주소: /images/logo.svg)
-└─ src/
-   ├─ app/
-   │  ├─ layout.tsx               ← 모든 페이지 공통 틀: Header + main + Footer + BottomBar
-   │  ├─ page.tsx                 ← 홈(/) : 섹션 순서만 정함
-   │  ├─ globals.css              ← 색상·글꼴 변수(:root), 공통 클래스(.container 등)
-   │  └─ api/pharmacies/route.ts  ← API 키를 숨기는 중간 서버 (Route Handler)
-   ├─ data/
-   │  ├─ home.ts                  ← 화면의 모든 글·메뉴·목록 데이터
-   │  └─ demoPharmacies.ts        ← API 키가 없을 때 쓰는 예시 약국
-   ├─ lib/                        ← 약국 앱 로직 (한국 시간, 영업 상태 계산, API 호출, 시도 목록)
-   ├─ hooks/                      ← 약국 앱 훅 (useDebounce, useNow, usePharmacies)
-   ├─ types/pharmacy.ts           ← 약국 데이터 타입
-   └─ components/
-      ├─ layout/                  ← 모든 페이지 공통 부품 (Header, Footer, BottomBar)
-      ├─ common/Reveal.tsx        ← 스크롤하면 나타나는 효과
-      ├─ pharmacy/                ← 약국 앱 화면 (PharmacySearch, SearchForm, PharmacyCard)
-      └─ home/                    ← 홈 전용 섹션
-         ├─ HeroSection             1. 메인 배너 (바뀌는 문구)
-         ├─ CategorySection         2. 원형 아이콘 10개
-         ├─ StatementSection        3. 어두운 메시지 배너
-         ├─ PharmacyFinderSection   3-1. ★ 실시간 문 연 약국 찾기 (#finder)
-         ├─ BrandSection            4. 앱 아이콘 + 브랜드
-         ├─ StepSection             5. STEP 1~3 (자동 강조)
-         ├─ FeatureSection          6. 기능 소개 가로 자동 슬라이드
-         ├─ TrustSection            7. 지표 + 흐르는 카드(마퀴)
-         ├─ UsageSection            8. 활용 카드 4개
-         ├─ LinkListSection         9. 바로가기 목록
-         ├─ FaqSection             10. FAQ 아코디언
-         └─ CtaSection             11. 마지막 행동 유도 (버튼 → #finder)
-```
+<br>
 
-## 약국 찾기 섹션 연결 구조
-
-```
-page.tsx
- └ PharmacyFinderSection (서버 컴포넌트: 제목·설명·카드 틀)
-    └ PharmacySearch ('use client': 검색·필터·목록)
-       └ usePharmacies → fetch('/api/pharmacies') → route.ts → 공공데이터포털
-```
-
-- 약국 앱이 쓰던 CSS 변수(`--border`, `--surface` 등)와 전역 클래스(`.loading`, `.empty`, `.button-primary`)는
-  `PharmacyFinderSection.module.css`의 `.app` 안에서만 정의해 홈 화면 다른 곳과 충돌하지 않게 했습니다.
-- `#finder`로 이동하는 곳: 헤더 "약국 찾기" 버튼, 메뉴 "지금 문 연 약국", 마지막 CTA 버튼
-
-## 헤더를 바꾸려면
-
-| 바꾸고 싶은 것 | 파일 | 수정할 곳 |
-|---|---|---|
-| 로고 이미지 | `public/images/logo.svg` | 파일 교체 (이름 다르면 Header.tsx의 `src`도 수정) |
-| 로고 크기 | `Header.tsx` | `<Image width={132} height={36}>` |
-| 메뉴 글자·개수·링크 | `src/data/home.ts` | `MENU` 배열 |
-| 오른쪽 버튼 글자·링크 | `Header.tsx` | `<a href="/#finder" className={styles.cta}>` |
-| 헤더 높이 | `globals.css` | `--header-h` |
-| 스크롤 시 헤더 음영 | `globals.css` / `Header.module.css` | `--shadow-color`, `.scrolled { box-shadow }` |
-| 메가 메뉴 배경색 | `globals.css` | `--menu-bg` |
-| 메뉴 칸 간격 | `Header.module.css` | `.menuItem { width }` |
-| 브랜드 색 | `globals.css` | `--primary`, `--primary-dark` |
-| 메가 메뉴 펼침 방식 | `Header.module.css` | `.header:has(.nav:hover) ...` 규칙 |
-| 모바일 전환 기준 | `Header.module.css` | `@media (max-width: 1023px)` |
-
-## 학습 포인트
-- **데이터와 화면 분리**: 글은 `data/home.ts`, 모양은 컴포넌트
-- **서버/클라이언트 컴포넌트 분리**: 조작이 필요한 파일만 `'use client'`
-- **CSS 변수 범위(scope)**: 부모에서 정의한 변수는 그 안에서만 적용 → 앱을 다른 페이지에 안전하게 이식
-- **CSS만으로 만드는 인터랙션**: 메가 메뉴(`:has`), 아코디언(`details`), 마퀴(`@keyframes`)
-- **슬라이더**: viewport(overflow hidden) > track(flex + translateX) > slide(flex: 0 0 100%)
-- **반응형**: grid 열 수를 미디어쿼리로 줄이기
+## 📝 참고 및 안내
+- 홈 화면 레이아웃은 비대면 진료 서비스의 랜딩 페이지 **구조**를 학습 목적으로 참고했으며, 브랜드·문구·이미지는 모두 직접 제작했습니다. 실제 서비스와 무관합니다.
+- 영업시간은 약국이 등록한 정보 기준이며 임시 휴무 등은 반영되지 않을 수 있습니다. 방문 전 전화로 확인해 주세요.
+- 데이터 출처: 공공데이터포털 국립중앙의료원_전국 약국 정보 조회 서비스
