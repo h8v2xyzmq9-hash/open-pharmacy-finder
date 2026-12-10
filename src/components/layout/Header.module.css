@@ -8,7 +8,9 @@
 }
 
 .scrolled {
-  box-shadow: 0 4px 12px hsl(var(--shadow-color) / 0.7); /* 선이 아니라 은은한 음영 */
+  /* box-shadow: 0 4px 12px hsl(var(--shadow-color) / 0.7); 선이 아니라 은은한 음영 */
+box-shadow: 0 8px 12px -6px hsl(var(--shadow-color) / 0.9);
+
 }
 
 .inner {

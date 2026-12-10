@@ -5,10 +5,13 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import BottomBar from '@/components/layout/BottomBar';
 import './globals.css';
-
+import type { Metadata, Viewport } from 'next'; 
 export const metadata: Metadata = {
   title: '지금약국 | 레이아웃 학습용',
   description: '지금 문 연 약국을 찾아주는 서비스의 홈 레이아웃 학습 프로젝트',
+};
+export const viewport: Viewport = {
+  themeColor: '#ffffff', // 모바일 브라우저 상단 영역 색
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
