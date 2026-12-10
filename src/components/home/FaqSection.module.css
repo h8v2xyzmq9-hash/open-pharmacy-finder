@@ -32,13 +32,21 @@
 }
 
 .arrow {
-  font-size: 22px;
+  flex-shrink: 0;                  /* 질문이 길어져도 화살표가 찌그러지지 않게 */
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  font-size: 0;                    /* 기존 ⌄ 문자를 숨김 */
+  border-right: 2px solid currentColor;  /* 오른쪽 선 */
+  border-bottom: 2px solid currentColor; /* 아래쪽 선 → ㄴ 모양 */
+  transform: translateY(-3px) rotate(45deg); /* 45도 돌리면 ∨ 모양 */
   transition: transform 0.2s;
 }
 
 /* 열렸을 때([open] 속성) 화살표 뒤집기 */
 .item[open] .arrow {
-  transform: rotate(180deg);
+  /* transform: rotate(180deg); */
+    transform: translateY(3px) rotate(-135deg); /* ∧ 모양 */
 }
 
 .a {
